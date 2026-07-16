@@ -18,6 +18,16 @@ export function visibleSections(data) {
   };
 }
 
+export function formatMonthYear(value) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) return value;
+  const date = new Date(`${value}-01T00:00:00Z`);
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 function externalLink(doc, label, url, className = "text-link") {
   if (!isSafeExternalUrl(url)) return null;
 
@@ -80,6 +90,7 @@ function renderPublication(doc, publication) {
   });
 
   const summary = doc.createElement("p");
+  summary.className = "publication-summary";
   summary.textContent = publication.summary;
 
   const resources = doc.createElement("div");
@@ -95,6 +106,37 @@ function renderPublication(doc, publication) {
   return article;
 }
 
+function renderTimelineItem(doc, item, titleKey, metaKeys) {
+  const row = doc.createElement("article");
+  row.className = "timeline-item";
+  const rail = doc.createElement("div");
+  rail.className = "timeline-rail";
+  const dot = doc.createElement("span");
+  dot.className = "timeline-dot";
+  dot.setAttribute("aria-hidden", "true");
+  const line = doc.createElement("span");
+  line.className = "timeline-line";
+  line.setAttribute("aria-hidden", "true");
+  const body = doc.createElement("div");
+  body.className = "timeline-body";
+  const title = doc.createElement("h3");
+  title.textContent = item[titleKey];
+  const meta = doc.createElement("p");
+  meta.textContent = metaKeys
+    .map((key) => item[key])
+    .filter(Boolean)
+    .join(" · ");
+  rail.append(dot, line);
+  body.append(title, meta);
+  if (item.description) {
+    const description = doc.createElement("p");
+    description.textContent = item.description;
+    body.append(description);
+  }
+  row.append(rail, body);
+  return row;
+}
+
 export function renderSite(doc, data) {
   setText(doc, "profile-name", data.profile.name);
   setText(doc, "profile-native-name", data.profile.nativeName);
@@ -102,7 +144,7 @@ export function renderSite(doc, data) {
   setText(
     doc,
     "profile-meta",
-    `${data.profile.role} at ${data.profile.affiliationShort}, advised by ${data.profile.advisor}.`,
+    `M.S. @ ${data.profile.affiliationShort} · Video-LLMs`,
   );
   setText(doc, "profile-bio", data.profile.bio);
   setText(doc, "copyright-year", new Date().getFullYear());
@@ -139,7 +181,7 @@ export function renderSite(doc, data) {
     row.className = "news-item";
     const time = currentDoc.createElement("time");
     time.dateTime = item.date;
-    time.textContent = item.date;
+    time.textContent = formatMonthYear(item.date);
     const text = currentDoc.createElement("p");
     text.textContent = item.text;
     const link = externalLink(currentDoc, "Read", item.url);
@@ -154,38 +196,24 @@ export function renderSite(doc, data) {
     doc,
     "experience-list",
     data.experience,
-    (currentDoc, item) => {
-      const row = currentDoc.createElement("article");
-      row.className = "timeline-item";
-      const title = currentDoc.createElement("h3");
-      title.textContent = item.role;
-      const meta = currentDoc.createElement("p");
-      meta.textContent = [item.organization, item.location, item.dates]
-        .filter(Boolean)
-        .join(" · ");
-      const copy = currentDoc.createElement("p");
-      copy.textContent = item.description || "";
-      row.append(title, meta, copy);
-      return row;
-    },
+    (currentDoc, item) =>
+      renderTimelineItem(currentDoc, item, "role", [
+        "dates",
+        "organization",
+        "location",
+      ]),
   );
 
   renderCollection(
     doc,
     "education-list",
     data.education,
-    (currentDoc, item) => {
-      const row = currentDoc.createElement("article");
-      row.className = "timeline-item";
-      const title = currentDoc.createElement("h3");
-      title.textContent = item.degree;
-      const meta = currentDoc.createElement("p");
-      meta.textContent = [item.institution, item.location, item.dates]
-        .filter(Boolean)
-        .join(" · ");
-      row.append(title, meta);
-      return row;
-    },
+    (currentDoc, item) =>
+      renderTimelineItem(currentDoc, item, "degree", [
+        "dates",
+        "institution",
+        "location",
+      ]),
   );
 
   const visibility = visibleSections(data);

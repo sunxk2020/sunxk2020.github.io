@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { siteData } from "../assets/js/data.js";
-import { isSafeExternalUrl, visibleSections } from "../assets/js/main.js";
+import {
+  formatMonthYear,
+  isSafeExternalUrl,
+  visibleSections,
+} from "../assets/js/main.js";
 
 test("profile contains the confirmed identity and primary links", () => {
   assert.equal(siteData.profile.name, "Xiaokun Sun");
@@ -93,6 +97,25 @@ test("stylesheet styles the current renderer publication summary", async () => {
     css,
     /\.publication-authors\s*\+\s*p\s*,\s*\.publication-summary\s*\{[^}]*color:\s*var\(--muted\)[^}]*font-size:\s*\.86rem[^}]*font-style:\s*italic/s,
   );
+});
+
+test("news dates use abbreviated English month and year", () => {
+  assert.equal(formatMonthYear("2026-03"), "Mar 2026");
+  assert.equal(formatMonthYear("2026-01"), "Jan 2026");
+  assert.equal(formatMonthYear("not-a-date"), "not-a-date");
+});
+
+test("renderer includes AcademicPages publication and timeline hooks", async () => {
+  const source = await readFile(
+    new URL("../assets/js/main.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /M\.S\. @ \$\{data\.profile\.affiliationShort\} · Video-LLMs/);
+  assert.match(source, /publication-summary/);
+  assert.match(source, /timeline-rail/);
+  assert.match(source, /timeline-dot/);
+  assert.match(source, /timeline-line/);
+  assert.match(source, /timeline-body/);
 });
 
 test("external URL filtering accepts HTTPS and rejects unsafe schemes", () => {
