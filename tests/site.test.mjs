@@ -41,18 +41,76 @@ test("profile contains the confirmed identity and primary links", () => {
   assert.match(siteData.links.scholar, /KYOnjMoAAAAJ/);
 });
 
-test("initial publications contain verified arXiv records", () => {
-  assert.equal(siteData.publications.length, 2);
+test("publications contain LOCUS and the confirmed 2026 venues", () => {
+  assert.equal(siteData.publications.length, 3);
   assert.deepEqual(
-    siteData.publications.map(({ year }) => year),
-    [2026, 2026],
+    siteData.publications.map(({ title }) => title),
+    [
+      "LOCUS: Local Visual Cue Search for Enhancing Fine-Grained Perception in Multimodal Large Language Models",
+      "When Thinking Hurts: Mitigating Visual Forgetting in Video Reasoning via Frame Repetition",
+      "MVP: Enhancing Video Large Language Models via Self-supervised Masked Video Prediction",
+    ],
   );
 
+  const [locus, frameRepeat, mvp] = siteData.publications;
+  assert.deepEqual(locus.authors, [
+    "Zhou Tao",
+    "Fang Zhang",
+    "Zewen Ding",
+    "Shida Wang",
+    "Xiaokun Sun",
+    "YongXiang Hua",
+    "Haoyu Cao",
+    "Linli Xu",
+  ]);
+  assert.equal(locus.venue, "arXiv");
+  assert.equal(locus.year, 2026);
+  assert.equal(locus.image, "assets/images/paper-fallback.svg");
+  assert.equal(locus.resources.paper, "https://arxiv.org/abs/2606.16586");
+  assert.match(locus.summary, /local visual evidence search/i);
+
+  assert.equal(frameRepeat.venue, "ECCV 2026");
+  assert.equal(frameRepeat.resources.paper, "https://arxiv.org/abs/2603.16256");
+  assert.equal(mvp.venue, "ACL 2026 (Main Conference)");
+  assert.equal(mvp.resources.paper, "https://aclanthology.org/2026.acl-long.891/");
+
   for (const publication of siteData.publications) {
-    assert.ok(publication.title);
     assert.ok(publication.authors.includes("Xiaokun Sun"));
-    assert.match(publication.resources.paper, /^https:\/\/arxiv\.org\/abs\//);
+    assert.match(publication.resources.paper, /^https:\/\//);
   }
+});
+
+test("news records the 2026 releases and conference acceptances", () => {
+  assert.deepEqual(
+    siteData.news.map(({ date, text, url }) => ({ date, text, url })),
+    [
+      {
+        date: "2026-06",
+        text: "When Thinking Hurts was accepted to ECCV 2026.",
+        url: "https://arxiv.org/abs/2603.16256",
+      },
+      {
+        date: "2026-06",
+        text: "Released LOCUS, a framework for internalizing local visual evidence search in multimodal models.",
+        url: "https://arxiv.org/abs/2606.16586",
+      },
+      {
+        date: "2026-04",
+        text: "MVP was accepted to the ACL 2026 Main Conference.",
+        url: "https://aclanthology.org/2026.acl-long.891/",
+      },
+      {
+        date: "2026-03",
+        text: "Released FrameRepeat, a lightweight framework for mitigating visual forgetting in video reasoning.",
+        url: "https://arxiv.org/abs/2603.16256",
+      },
+      {
+        date: "2026-01",
+        text: "Released MVP, a self-supervised masked video prediction objective for Video-LLMs.",
+        url: "https://arxiv.org/abs/2601.03781",
+      },
+    ],
+  );
 });
 
 test("experience starts empty so its optional section can hide", () => {
