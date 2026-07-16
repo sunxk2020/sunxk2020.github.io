@@ -80,6 +80,21 @@ test("stylesheet implements the compact AcademicPages visual system", async () =
   assert.doesNotMatch(css, /--paper:/);
 });
 
+test("stylesheet stacks the current renderer timeline children", async () => {
+  const css = await readFile(new URL("../assets/css/style.css", import.meta.url), "utf8");
+  assert.match(css, /\.timeline-item\s*\{[^}]*display:\s*block/s);
+  assert.match(css, /\.timeline-item\s*>\s*h3\s*\{[^}]*color:\s*var\(--ink\)/s);
+  assert.match(css, /\.timeline-item\s*>\s*p\s*\{[^}]*color:\s*var\(--muted\)/s);
+});
+
+test("stylesheet styles the current renderer publication summary", async () => {
+  const css = await readFile(new URL("../assets/css/style.css", import.meta.url), "utf8");
+  assert.match(
+    css,
+    /\.publication-authors\s*\+\s*p\s*,\s*\.publication-summary\s*\{[^}]*color:\s*var\(--muted\)[^}]*font-size:\s*\.86rem[^}]*font-style:\s*italic/s,
+  );
+});
+
 test("external URL filtering accepts HTTPS and rejects unsafe schemes", () => {
   assert.equal(
     isSafeExternalUrl("https://arxiv.org/abs/2603.16256"),
