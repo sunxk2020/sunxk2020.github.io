@@ -45,17 +45,21 @@ test("design specification remains present", async () => {
   assert.match(spec, /Editorial Researcher/);
 });
 
-test("index exposes semantic sections and metadata", async () => {
+test("index exposes an AcademicPages-style profile layout", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(
-    html,
-    /<title>Xiaokun Sun \| Video &amp; Multimodal Research<\/title>/,
-  );
+  assert.match(html, /<title>Xiaokun Sun \| Video &amp; Multimodal Research<\/title>/);
+  assert.match(html, /class="masthead"/);
+  assert.match(html, /class="page-grid wrap"/);
+  assert.match(html, /class="profile-sidebar"/);
+  assert.match(html, /class="profile-monogram"[^>]*>XS</);
+  assert.match(html, /class="academic-content"/);
   assert.match(html, /id="about"/);
   assert.match(html, /id="news"/);
+  assert.match(html, /id="research-interests"/);
   assert.match(html, /id="publications"/);
   assert.match(html, /id="experience"/);
   assert.match(html, /id="education"/);
+  assert.doesNotMatch(html, /class="hero wrap"/);
   assert.match(html, /type="module" src="assets\/js\/main\.js"/);
 });
 

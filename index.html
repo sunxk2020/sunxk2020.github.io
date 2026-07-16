@@ -4,81 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Xiaokun Sun is a Master Student at USTC researching Video-LLMs, multimodal reasoning, and video understanding.">
-  <meta name="theme-color" content="#f3efe5">
+  <meta name="theme-color" content="#ffffff">
   <title>Xiaokun Sun | Video &amp; Multimodal Research</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <nav class="site-nav wrap" aria-label="Primary navigation">
-      <a class="wordmark" href="#top" aria-label="Xiaokun Sun home">XS <span>/ Research</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span></span>
-        <span></span>
-        <span class="sr-only">Toggle navigation</span>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a data-optional-link="news" href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a data-optional-link="experience" href="#experience">Experience</a>
-        <a data-optional-link="education" href="#education">Education</a>
-        <a id="nav-github" href="#">GitHub ↗</a>
-      </div>
-    </nav>
+  <header class="masthead">
+    <div class="masthead-inner wrap"><a class="site-title" href="/">Xiaokun Sun</a></div>
   </header>
-
-  <main id="main-content">
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <p class="eyebrow">Multimodal systems / Video reasoning</p>
-      <h1 id="hero-title">
-        <span id="profile-name">Xiaokun Sun</span>
-        <small id="profile-native-name">孙霄鹍</small>
-      </h1>
-      <p class="hero-statement" id="profile-statement"></p>
-      <p class="hero-meta" id="profile-meta"></p>
-      <div class="interest-list" id="profile-interests" aria-label="Research interests"></div>
-      <div class="hero-links" id="profile-links"></div>
-    </section>
-
-    <section class="section wrap" id="about">
-      <p class="section-kicker">01 / About</p>
-      <h2>Researching how machines understand time.</h2>
-      <p class="about-copy" id="profile-bio"></p>
-    </section>
-
-    <section class="section wrap" id="news" data-optional-section="news">
-      <p class="section-kicker">02 / News</p>
-      <h2>Recent notes</h2>
-      <div id="news-list"><noscript>Enable JavaScript to view recent news.</noscript></div>
-    </section>
-
-    <section class="section wrap" id="publications">
-      <p class="section-kicker">03 / Selected work</p>
-      <h2>Publications</h2>
-      <div id="publications-list"><noscript>Enable JavaScript to view publications.</noscript></div>
-    </section>
-
-    <section class="section wrap" id="experience" data-optional-section="experience">
-      <p class="section-kicker">04 / Experience</p>
-      <h2>Research experience</h2>
-      <div id="experience-list"></div>
-    </section>
-
-    <section class="section wrap" id="education" data-optional-section="education">
-      <p class="section-kicker">05 / Education</p>
-      <h2>Education</h2>
-      <div id="education-list"></div>
-    </section>
+  <main id="main-content" class="page-grid wrap">
+    <aside class="profile-sidebar" aria-label="Profile">
+      <div class="profile-monogram" aria-hidden="true">XS</div>
+      <div class="profile-copy">
+        <h1 id="profile-name">Xiaokun Sun</h1>
+        <p class="native-name" id="profile-native-name">孙霄鹍</p>
+        <p class="profile-bio-line" id="profile-meta"></p>
+      </div>
+      <div class="profile-links" id="profile-links"></div>
+    </aside>
+    <article class="academic-content">
+      <section class="bio-block" id="about" aria-label="About"><p id="profile-bio"></p></section>
+      <section class="content-section" id="news" data-optional-section="news"><header class="section-header"><h2>News</h2></header><div class="news-list" id="news-list"><noscript>Enable JavaScript to view recent news.</noscript></div></section>
+      <section class="content-section" id="research-interests"><header class="section-header"><h2>Research Interests</h2></header><div class="tag-row" id="profile-interests" aria-label="Research interests"></div></section>
+      <section class="content-section" id="publications"><header class="section-header"><h2>Publications</h2></header><div class="publication-list" id="publications-list"><noscript>Enable JavaScript to view publications.</noscript></div></section>
+      <section class="content-section" id="experience" data-optional-section="experience"><header class="section-header"><h2>Internships</h2></header><div class="timeline" id="experience-list"></div></section>
+      <section class="content-section" id="education" data-optional-section="education"><header class="section-header"><h2>Education</h2></header><div class="timeline" id="education-list"></div></section>
+    </article>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© <span id="copyright-year"></span> Xiaokun Sun</p>
-      <div id="footer-links"></div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="wrap"><p>© <span id="copyright-year"></span> Xiaokun Sun</p><div id="footer-links"></div></div></footer>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
