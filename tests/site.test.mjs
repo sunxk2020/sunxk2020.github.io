@@ -64,14 +64,20 @@ test("index exposes an AcademicPages-style profile layout", async () => {
   assert.match(html, /type="module" src="assets\/js\/main\.js"/);
 });
 
-test("stylesheet includes responsive, focus, and reduced-motion rules", async () => {
-  const css = await readFile(
-    new URL("../assets/css/style.css", import.meta.url),
-    "utf8",
-  );
+test("stylesheet implements the compact AcademicPages visual system", async () => {
+  const css = await readFile(new URL("../assets/css/style.css", import.meta.url), "utf8");
+  assert.match(css, /--accent:\s*#3949ab/);
+  assert.match(css, /grid-template-columns:\s*230px minmax\(0, 1fr\)/);
+  assert.match(css, /\.profile-sidebar\s*\{/);
+  assert.match(css, /\.pub-thumb\s*\{/);
+  assert.match(css, /\.timeline-dot\s*\{/);
+  assert.match(css, /\.research-statement\s*\{[^}]*color:\s*var\(--muted\)/s);
+  assert.match(css, /\.bio-block \.research-statement\s*\{[^}]*margin-top:\s*\.45rem/s);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /@media \(max-width: 720px\)/);
+  assert.match(css, /@media \(max-width: 768px\)/);
+  assert.doesNotMatch(css, /#b34f32/i);
+  assert.doesNotMatch(css, /--paper:/);
 });
 
 test("external URL filtering accepts HTTPS and rejects unsafe schemes", () => {
