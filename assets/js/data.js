@@ -1,7 +1,7 @@
 export const siteData = Object.freeze({
   profile: {
     name: "Xiaokun Sun",
-    nativeName: "孙晓琨",
+    nativeName: "孙霄鹍",
     role: "Master Student",
     affiliation: "University of Science and Technology of China",
     affiliationShort: "USTC",

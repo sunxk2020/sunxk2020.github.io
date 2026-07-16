@@ -19,7 +19,7 @@ The homepage succeeds when it:
 
 ## Confirmed Profile
 
-- Name: Xiaokun Sun (孙晓琨)
+- Name: Xiaokun Sun (孙霄鹍)
 - Position: Master Student
 - Institution: University of Science and Technology of China (USTC)
 - Advisor: Prof. Linli Xu

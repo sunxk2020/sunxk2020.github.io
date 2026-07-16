@@ -6,7 +6,7 @@ import { isSafeExternalUrl, visibleSections } from "../assets/js/main.js";
 
 test("profile contains the confirmed identity and primary links", () => {
   assert.equal(siteData.profile.name, "Xiaokun Sun");
-  assert.equal(siteData.profile.nativeName, "孙晓琨");
+  assert.equal(siteData.profile.nativeName, "孙霄鹍");
   assert.match(siteData.profile.role, /Master Student/);
   assert.match(
     siteData.profile.affiliation,

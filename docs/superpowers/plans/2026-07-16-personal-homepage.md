@@ -58,7 +58,7 @@ import { siteData } from "../assets/js/data.js";
 
 test("profile contains the confirmed identity and primary links", () => {
   assert.equal(siteData.profile.name, "Xiaokun Sun");
-  assert.equal(siteData.profile.nativeName, "孙晓琨");
+  assert.equal(siteData.profile.nativeName, "孙霄鹍");
   assert.match(siteData.profile.role, /Master Student/);
   assert.match(siteData.profile.affiliation, /University of Science and Technology of China/);
   assert.equal(siteData.links.github, "https://github.com/sunxk2020");
@@ -112,7 +112,7 @@ Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `assets/js/data.js`.
 export const siteData = Object.freeze({
   profile: {
     name: "Xiaokun Sun",
-    nativeName: "孙晓琨",
+    nativeName: "孙霄鹍",
     role: "Master Student",
     affiliation: "University of Science and Technology of China",
     affiliationShort: "USTC",
@@ -247,7 +247,7 @@ Create `index.html` with:
   <main id="main-content">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <p class="eyebrow">Multimodal systems / Video reasoning</p>
-      <h1 id="hero-title"><span id="profile-name">Xiaokun Sun</span> <small id="profile-native-name">孙晓琨</small></h1>
+      <h1 id="hero-title"><span id="profile-name">Xiaokun Sun</span> <small id="profile-native-name">孙霄鹍</small></h1>
       <p class="hero-statement" id="profile-statement"></p>
       <p class="hero-meta" id="profile-meta"></p>
       <div class="interest-list" id="profile-interests" aria-label="Research interests"></div>
