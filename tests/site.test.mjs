@@ -8,6 +8,27 @@ import {
   visibleSections,
 } from "../assets/js/main.js";
 
+function hexToRgb(hex) {
+  const value = hex.replace("#", "");
+  return [0, 2, 4].map((offset) => Number.parseInt(value.slice(offset, offset + 2), 16));
+}
+
+function relativeLuminance(hex) {
+  const channels = hexToRgb(hex).map((channel) => {
+    const normalized = channel / 255;
+    return normalized <= 0.04045
+      ? normalized / 12.92
+      : ((normalized + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(foreground, background) {
+  const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
+  const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 test("profile contains the confirmed identity and primary links", () => {
   assert.equal(siteData.profile.name, "Xiaokun Sun");
   assert.equal(siteData.profile.nativeName, "孙霄鹍");
@@ -66,6 +87,48 @@ test("index exposes an AcademicPages-style profile layout", async () => {
   assert.match(html, /id="education"/);
   assert.doesNotMatch(html, /class="hero wrap"/);
   assert.match(html, /type="module" src="assets\/js\/main\.js"/);
+});
+
+test("muted text color meets WCAG AA contrast against white", async () => {
+  const css = await readFile(new URL("../assets/css/style.css", import.meta.url), "utf8");
+  const muted = css.match(/--muted:\s*(#[\da-f]{6})/i)?.[1];
+  assert.ok(muted, "expected a six-digit --muted color token");
+  assert.ok(
+    contrastRatio(muted, "#ffffff") >= 4.5,
+    `expected ${muted} to have at least 4.5:1 contrast against white`,
+  );
+});
+
+test("Experience is hidden in initial HTML and can be revealed by data", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../assets/js/main.js", import.meta.url), "utf8");
+  assert.match(
+    html,
+    /<section[^>]*id="experience"[^>]*\bhidden\b[^>]*data-optional-section="experience"|<section[^>]*id="experience"[^>]*data-optional-section="experience"[^>]*\bhidden\b/,
+  );
+  assert.match(source, /section\.hidden\s*=\s*!visible/);
+});
+
+test("no-JavaScript view uses one page-level fallback without empty sections", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.equal(html.match(/<noscript>/g)?.length, 1);
+  assert.match(html, /<noscript>\s*<p class="no-js-message">[^<]*JavaScript[^<]*complete page[^<]*<\/p>\s*<\/noscript>/);
+  for (const id of [
+    "about",
+    "news",
+    "research-interests",
+    "publications",
+    "experience",
+    "education",
+  ]) {
+    const section = html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>`))?.[0];
+    assert.ok(section?.includes("hidden"), `${id} should be absent before JavaScript renders data`);
+  }
+});
+
+test("renderer has no setup for removed legacy navigation", async () => {
+  const source = await readFile(new URL("../assets/js/main.js", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /nav-github|nav-toggle|nav-links/);
 });
 
 test("stylesheet implements the compact AcademicPages visual system", async () => {

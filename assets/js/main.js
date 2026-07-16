@@ -169,13 +169,6 @@ export function renderSite(doc, data) {
     container.replaceChildren(...links);
   }
 
-  const navGithub = doc.getElementById("nav-github");
-  if (navGithub && isSafeExternalUrl(data.links.github)) {
-    navGithub.href = data.links.github;
-    navGithub.target = "_blank";
-    navGithub.rel = "noreferrer noopener";
-  }
-
   renderCollection(doc, "news-list", data.news, (currentDoc, item) => {
     const row = currentDoc.createElement("article");
     row.className = "news-item";
@@ -216,6 +209,10 @@ export function renderSite(doc, data) {
       ]),
   );
 
+  for (const section of doc.querySelectorAll("[data-rendered-section]")) {
+    section.hidden = false;
+  }
+
   const visibility = visibleSections(data);
   for (const [name, visible] of Object.entries(visibility)) {
     const section = doc.querySelector(`[data-optional-section="${name}"]`);
@@ -227,18 +224,4 @@ export function renderSite(doc, data) {
 
 if (typeof document !== "undefined") {
   renderSite(document, siteData);
-
-  const toggle = document.querySelector(".nav-toggle");
-  const links = document.getElementById("nav-links");
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    links?.classList.toggle("is-open", !open);
-  });
-  links?.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      toggle?.setAttribute("aria-expanded", "false");
-      links.classList.remove("is-open");
-    }
-  });
 }
