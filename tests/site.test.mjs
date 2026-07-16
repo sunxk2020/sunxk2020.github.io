@@ -54,6 +54,7 @@ test("index exposes an AcademicPages-style profile layout", async () => {
   assert.match(html, /class="profile-monogram"[^>]*>XS</);
   assert.match(html, /class="academic-content"/);
   assert.match(html, /id="about"/);
+  assert.match(html, /id="profile-statement"/);
   assert.match(html, /id="news"/);
   assert.match(html, /id="research-interests"/);
   assert.match(html, /id="publications"/);
