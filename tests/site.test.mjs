@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { siteData } from "../assets/js/data.js";
+import { isSafeExternalUrl, visibleSections } from "../assets/js/main.js";
 
 test("profile contains the confirmed identity and primary links", () => {
   assert.equal(siteData.profile.name, "Xiaokun Sun");
@@ -66,4 +67,26 @@ test("stylesheet includes responsive, focus, and reduced-motion rules", async ()
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /@media \(max-width: 720px\)/);
+});
+
+test("external URL filtering accepts HTTPS and rejects unsafe schemes", () => {
+  assert.equal(
+    isSafeExternalUrl("https://arxiv.org/abs/2603.16256"),
+    true,
+  );
+  assert.equal(isSafeExternalUrl("http://example.com"), false);
+  assert.equal(isSafeExternalUrl("javascript:alert(1)"), false);
+  assert.equal(isSafeExternalUrl(""), false);
+});
+
+test("optional visibility follows collection contents", () => {
+  assert.deepEqual(visibleSections(siteData), {
+    news: true,
+    experience: false,
+    education: true,
+  });
+  assert.deepEqual(
+    visibleSections({ news: [], experience: [{}], education: [] }),
+    { news: false, experience: true, education: false },
+  );
 });
