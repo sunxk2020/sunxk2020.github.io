@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img">
+  <title>FrameRepeat visual evidence sequence</title>
+  <rect width="720" height="440" fill="#e8dfd0"/>
+  <path d="M65 95h590v250H65z" fill="none" stroke="#20201e" stroke-width="2"/>
+  <g fill="#b34f32"><rect x="105" y="150" width="104" height="140"/><rect x="516" y="150" width="104" height="140"/></g>
+  <g fill="#70918b"><rect x="242" y="150" width="104" height="140"/><rect x="379" y="150" width="104" height="140"/></g>
+  <path d="M157 316c110 54 296 54 411 0" fill="none" stroke="#20201e" stroke-width="3" stroke-dasharray="8 9"/>
+</svg>

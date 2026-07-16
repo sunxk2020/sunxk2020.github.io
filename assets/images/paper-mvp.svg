@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img">
+  <title>Masked video prediction timeline</title>
+  <rect width="720" height="440" fill="#e8dfd0"/>
+  <path d="M70 220h580" stroke="#20201e" stroke-width="3"/>
+  <g fill="#70918b"><circle cx="110" cy="220" r="42"/><circle cx="230" cy="220" r="42"/><circle cx="490" cy="220" r="42"/><circle cx="610" cy="220" r="42"/></g>
+  <rect x="315" y="155" width="90" height="130" fill="#b34f32"/>
+  <path d="M338 185l44 70m0-70l-44 70" stroke="#f3efe5" stroke-width="8"/>
+</svg>

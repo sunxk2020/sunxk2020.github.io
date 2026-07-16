@@ -43,3 +43,27 @@ test("design specification remains present", async () => {
   );
   assert.match(spec, /Editorial Researcher/);
 });
+
+test("index exposes semantic sections and metadata", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(
+    html,
+    /<title>Xiaokun Sun \| Video &amp; Multimodal Research<\/title>/,
+  );
+  assert.match(html, /id="about"/);
+  assert.match(html, /id="news"/);
+  assert.match(html, /id="publications"/);
+  assert.match(html, /id="experience"/);
+  assert.match(html, /id="education"/);
+  assert.match(html, /type="module" src="assets\/js\/main\.js"/);
+});
+
+test("stylesheet includes responsive, focus, and reduced-motion rules", async () => {
+  const css = await readFile(
+    new URL("../assets/css/style.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /@media \(max-width: 720px\)/);
+});
