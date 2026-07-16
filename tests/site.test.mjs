@@ -90,3 +90,19 @@ test("optional visibility follows collection contents", () => {
     { news: false, experience: true, education: false },
   );
 });
+
+test("404 page returns visitors to the site root", async () => {
+  const html = await readFile(new URL("../404.html", import.meta.url), "utf8");
+  assert.match(html, /href="\/"/);
+  assert.match(html, /Page not found/);
+});
+
+test("README documents preview and GitHub Pages publication", async () => {
+  const readme = await readFile(
+    new URL("../README.md", import.meta.url),
+    "utf8",
+  );
+  assert.match(readme, /python3 -m http\.server 8000/);
+  assert.match(readme, /sunxk2020\.github\.io/);
+  assert.match(readme, /Settings.*Pages/s);
+});
