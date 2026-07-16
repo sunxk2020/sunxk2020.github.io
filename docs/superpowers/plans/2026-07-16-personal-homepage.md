@@ -28,6 +28,7 @@
 - `assets/images/paper-framerepeat.svg` — abstract local thumbnail for FrameRepeat.
 - `assets/images/paper-mvp.svg` — abstract local thumbnail for MVP.
 - `assets/images/paper-fallback.svg` — fallback for future publications without artwork.
+- `package.json` — dependency-free ES module metadata for Node's built-in test runner.
 - `404.html` — branded recovery page.
 - `tests/site.test.mjs` — data, static contract, URL filtering, and visibility tests using Node's built-in runner.
 - `README.md` — editing, preview, GitHub upload, and Pages deployment instructions.
@@ -37,6 +38,7 @@
 ### Task 1: Structured Profile and Publication Data
 
 **Files:**
+- Create: `package.json`
 - Create: `assets/js/data.js`
 - Create: `tests/site.test.mjs`
 
@@ -95,7 +97,15 @@ Run: `node --test tests/site.test.mjs`
 
 Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `assets/js/data.js`.
 
-- [ ] **Step 3: Add the confirmed site data**
+- [ ] **Step 3: Add ES module metadata and the confirmed site data**
+
+```json
+{
+  "name": "sunxk2020-homepage",
+  "private": true,
+  "type": "module"
+}
+```
 
 ```js
 // assets/js/data.js
@@ -157,7 +167,7 @@ Expected: 4 tests pass.
 - [ ] **Step 5: Commit the data layer**
 
 ```bash
-git add assets/js/data.js tests/site.test.mjs
+git add package.json assets/js/data.js tests/site.test.mjs
 git commit -m "feat: add structured homepage content"
 ```
 
